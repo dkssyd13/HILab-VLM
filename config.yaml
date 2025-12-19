@@ -1,0 +1,57 @@
+data:
+  hanwoo_root_dir: "./data/107.지능형 스마트축사 통합 데이터(한우)/01.데이터"
+
+prompt:
+  phase1: "./prompts/phase1.txt"
+  phase2: "./prompts/phase2.txt"
+
+api:
+  client_name: "Google"
+  model_name: "gemini-2.5-pro"
+  temperature: 0.4
+  topP: 0.8
+  phase1_batch_size: 10
+  phase2_batch_size: 130
+  max_retries: 6
+  tokens_per_batch: 500000
+  raw_responses_dir: "./results/batches/raw_responses"
+  raw_uploaded_dir: "./results/batches/raw_uploaded"
+  batch_jobs_dir: "./results/batch_jobs"
+
+# 1
+durations:
+  start_duration: 3
+  end_duration: 10
+  clips_dir: "./results/clips"
+
+# 2 
+filtering:
+  clips_dir: "./results/clips"
+  output_base_dir: "./results/filtered_clips/per_duration"
+
+# 3
+gen:
+  batch_jobs_dir: "./results/batch_jobs"
+  phase1:
+    clips_dir: "./results/filtered_clips/per_duration/6"
+    labels_dir: "./results/labels_phase1"
+  phase2:
+    labels_dir: "./results/labels_phase2"
+
+# 4
+downsampling:
+  ratio: 0.333 # 1/3
+  rare_threshold: 0.1
+  random_seed: 42
+  filtered_clips_dir: "./results/filtered_clips/per_duration/6"
+  output_dir: "./results/downsampled"
+
+# 5
+make_playground:
+  language: "en"
+  buffer_size: 500
+  random_seed: 1301
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  playground_dir: "./results/playground"
